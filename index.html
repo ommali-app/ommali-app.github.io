@@ -4,7 +4,7 @@
 <script>window.__DJ0 = location.hash.indexOf('#dj=') === 0 ? location.hash : '';</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="amali-build" content="20261118105936">
+<meta name="amali-build" content="20261215232527">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2616,6 +2616,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
 .dkpts{font-size:12.5px;color:var(--ink3)}
 .dkbar2 .sel.mini{width:auto;max-width:170px}
 .dklist2{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.dkwait{margin:14px 0 4px;border:1px dashed var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}.dkwait>summary{cursor:pointer;font-weight:700;padding:4px 0}.dkwr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}.dkw1{display:flex;flex-direction:column;gap:2px;min-width:0}.dkw1 span{font-size:13px;color:var(--ink2)}.dkw2{display:flex;gap:8px;flex-wrap:wrap}
 .dkc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:200px minmax(0,1fr) 180px;gap:16px;align-items:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .dkc:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(11,31,59,.07)}
 .dkc1{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -3634,7 +3635,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
       <p class="abt"><b>التطبيق وأداة الذكاء:</b> أداة الذكاء تقرأ وتلخّص بسرعة، والتطبيق لا ينافسها بل يحيط بها بما لا تقدر عليه وحدها: <b>السرية</b> — تُعتَّم الأوراق والمسودات على جهازك قبل أي نسخ، ولا يُنسخ نص بقي فيه اسم؛ <b>السند</b> — كل مبدأ تذكره الأداة يُفحص في قاعدة التطبيق، فإن لم يوجد قيل «لا يوجد سند»؛ <b>الأرقام</b> — مبالغ المسودة وتواريخها تُقارن بالحاسبة وبطاقة القضية؛ <b>الذاكرة</b> — رولك وتوزيعك وأحكامك السابقة في المسألة، وهي ما تنساه المحادثة؛ <b>الأصل</b> — يخرج من نموذج دائرتك بهيئة جلسة النطق وتاريخها الصحيح. والتكييف والترجيح والمنطوق للقاضي وحده، وما تُخرجه الأداة مسودة تُراجع.</p>
       <p><button type="button" class="linkbtn" id="dabtmsg">نسخ رسالة تعريف بالتطبيق (للإرسال مع الرابط)</button></p>
       <p>كل ما يُنتجه التطبيق مسودة عمل داخلية تُراجع على الأوراق. البحث والفحص المحلي لا يرسلان شيئًا خارج المتصفح؛ الميزات الموسومة «✦ ذكاء» تُرسل النص (المعتّم) إلى أداة الذكاء الاصطناعي التي تستعملها — بالنسخ واللصق في أي أداة، أو مباشرة داخل claude.ai. أدوات الذكاء تعتمد على بيانات التطبيق وحدها، وتقول «لا يوجد سند في قاعدة التطبيق» عند غيابه، ولا ترجّح نتيجة قضية.</p>
-      <p class="dver">الإصدار V230 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
+      <p class="dver">الإصدار V231 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
     </section>
   </div>
 </div>
@@ -4554,7 +4555,21 @@ function jwGroupOf(c) { const i = jwCur(c); return i <= 3 ? 'pr' : i === 4 ? 'dl
 // ---- مكتبي
 let lndMoved = null, lndMovedT = 0;
 function dkFilt() { try { return localStorage.getItem('tm_dkf') || ''; } catch (e) { return ''; } }
+// V231: قسم «مسندة إليك وليست محجوزة» في مكتبي — بسبب إسنادها، وجلستها، و«حلّل ملفها»، وللرئيس «أزلها من مكتبي»
+let DKW_OPEN = false;
+function dkWhy(c) { const P = (c.pre || []).slice(-1)[0]; return P ? 'صدر فيها حكم قبل الفصل في الموضوع' + (P.v ? ' (' + P.v + ')' : '') + (P.d ? ' بجلسة ' + rlFmt(P.d) : '') + '، وبقيت لكاتبه' : 'وُزّعت عليك قبل الجلسة'; }
+function dkWaitHtml(W) { if (!W.length) return '';
+  return '<details class="dkwait"' + (DKW_OPEN ? ' open' : '') + '><summary>مسندة إليك وليست محجوزة للحكم (' + W.length + ')</summary><p class="k">قضايا كاتبها أنت ولم تُحجز بعد: لتحضّرها قبل جلستها. لا تُحسب في أحكامك، وتنتقل إلى القائمة أعلاه إذا حُجزت.</p>'
+    + W.map(c => '<div class="dkwr" data-dkw="' + esc(c.id) + '"><div class="dkw1"><b>' + esc(c.code) + '</b>' + (rlSibs(c).length ? '<small>+ ' + esc(rlSibs(c).map(x => x.code).join('، ')) + '</small>' : '') + '<span>' + esc(dkWhy(c)) + '</span><span>' + esc(c.stage || '') + (c.next ? ' · جلستها ' + rlFmt(c.next) : '') + '</span></div><div class="dkw2">'
+      + (!c.an && !PROF_HIDE.has('i') ? '<button type="button" class="btn mini" data-jwa="' + esc(c.id) + '|an">' + ico('analyze', 16) + 'حلّل ملفها</button>' : '<button type="button" class="btn mini" data-jwo="' + esc(c.id) + '">افتح</button>')
+      + (rlPnCan() ? '<button type="button" class="btn mini" data-dkun="' + esc(c.id) + '">أزلها من مكتبي</button>' : '') + '</div></div>').join('') + '</details>'; }
+function dkWaitWire(w) { const d = w.querySelector('.dkwait'); if (d) d.ontoggle = () => { DKW_OPEN = d.open; };
+  w.querySelectorAll('[data-dkun]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = RL.cards.find(x => x.id === b.dataset.dkun); if (!c) return;
+    if (!confirm('إزالة ' + c.code + ' من مكتبك؟ يُلغى إسنادها، ويمكن إسنادها من جديد في التوزيع.')) return; const now = Date.now();
+    [c].concat(rlSibs(c).filter(x => !RL_DONE.includes(x.stage) && !RL_RES.includes(x.stage) && x.writer === c.writer)).forEach(x => { x.writer = ''; delete x.wsub; x.updated = now; });
+    rlSave(); lndDesk(); toast('أُزيلت ' + c.code + ' من مكتبك'); }); }
 function lndDesk() { const w = $('#deskwrap'); if (!w) return; let L = []; try { L = rlMineList(); } catch (e) {}
+  const WQ = L.filter(c => !RL_RES.includes(c.stage)); L = L.filter(c => RL_RES.includes(c.stage));   /* V231: المسندة غير المحجوزة (توزيع قبل الجلسة، أو حكم قبل الفصل في الموضوع بقي لكاتبه) في قسم مستقل لا مع أحكامك */
   const pts = (() => { try { return L.reduce((a, c) => a + rlWt(c), 0); } catch (e) { return 0; } })();
   let f = dkFilt(); const n = k => L.filter(c => jwGroupOf(c) === k).length; if (f && !n(f)) f = '';
   const V = f ? L.filter(c => jwGroupOf(c) === f) : L, srt = rlMineSort(), easy = srt === 'easy', man = srt === 'man', unA = L.filter(c => !c.an && !PROF_HIDE.has('i'));
@@ -4573,9 +4588,11 @@ function lndDesk() { const w = $('#deskwrap'); if (!w) return; let L = []; try {
       + (unA.length ? '<button type="button" class="btn mini primary" data-dk="q">' + ico('analyze', 16) + 'حلّل ملفاتي (' + unA.length + ')</button>' : '')
       + '<button type="button" class="btn mini" data-dk="pr">🖶 اطبع الخلاصة</button></div>'
       + '<div class="dklist2">' + V.map(card).join('') + '</div>'
-      : '<div class="empty"><b>لا قضايا لك الآن</b>تظهر هنا القضايا المحجوزة لك والمسندة إليك قبل الجلسة، ولكل منها مساحة الحكم.</div>')
+      : '<div class="empty"><b>لا أحكام محجوزة لك الآن</b>تظهر هنا القضايا المحجوزة لك، ولكل منها مساحة الحكم.</div>')
+    + dkWaitHtml(WQ)
     + '<h3 class="lndsub">للكتابة</h3><div class="ltg">' + ['d', 'w', 'f'].map(v => lndTile(v)).join('') + '</div></div>';
   lndWire(w);
+  dkWaitWire(w);
   w.querySelectorAll('[data-dkf]').forEach(b => b.onclick = () => { try { localStorage.setItem('tm_dkf', b.dataset.dkf === f ? '' : b.dataset.dkf); } catch (e) {} lndDesk(); });
   w.querySelectorAll('[data-jedf]').forEach(b => b.onclick = () => { try { localStorage.setItem('tm_dkf', 'dl'); } catch (e) {} lndDesk(); const x = w.querySelector('.dkbar2'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); });   // V215
   { const s = w.querySelector('#dk_sort'); if (s) s.onchange = () => { try { localStorage.setItem('tm_minesort', s.value); } catch (e) {} if (s.value === 'man') { const L2 = rlMineList(); if (!L2.some(c => c.rord)) { const now = Date.now(); L2.forEach((c, k) => { c.rord = k + 1; c.updated = now; }); rlSave(); } toast('رتّب قضاياك بالسهمين ▲▼ — يُحفظ الترتيب ويتزامن بين أجهزتك'); } lndDesk(); }; }
@@ -14996,6 +15013,7 @@ $('#dcp_go').onclick = () => psOpen(false);
 // V141: «ما الجديد» — يظهر مرة بعد كل تحديث لمن سبق له استعمال التطبيق، ومتى شئت من الإعدادات. لمستخدم جديد لا يظهر (يرى الافتتاحية).
 const WN_V = 173;
 const WN_LOG = [
+  [231, 'الإصدار 231', ['مكتبي: القضايا المسندة إليك وليست محجوزة للحكم (وُزّعت عليك قبل الجلسة، أو صدر فيها حكم قبل الفصل في الموضوع وبقيت لكاتبه) صارت في قسم مستقل مطويّ بسبب إسنادها وجلستها، لا بين أحكامك المحجوزة؛ وللرئيس «أزلها من مكتبي».']],
   [230, 'الإصدار 230', ['استيراد الكشف: قضايا «محجوز للحكم» فيه تُعدّ للنطق في هذه الجلسة افتراضيًا (كان الافتراض «حُجزت في هذه الجلسة» فتأخذ تاريخ الكشف تاريخًا للحجز وموعد نطق جديدًا)، والمحجوزة قبلها لا يُعاد حجزها. ويُصحَّح مرة ما أفسده استيراد سابق: تاريخ الحجز من سجل القضية، وموعد النطق تاريخ الكشف.']],
   [229, 'الإصدار 229', ['التوزيع: المحجوزة من جلسات سابقة ولم يُسند لها كاتب صارت في قسم مستقل «محجوزة من جلسات سابقة بلا كاتب» بتاريخ حجزها، لا مع محجوزات الجلسة ولا في «لهذه الجلسة».']],
   [228, 'الإصدار 228', ['«✎ عدّل التوزيع» في «إرسال التوزيع» (المحجوزة للحكم): يفتح شاشة التوزيع لجلسة الحجز المختارة، ففيها تغيير الكاتب و«امسح التوزيع» و«وزّع بالتوازن».']],
