@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__DJ0 = location.hash.indexOf('#dj=') === 0 ? location.hash : '';</script>
+<script>window.__DJ0 = location.hash.indexOf('#dj=') === 0 ? location.hash : ''; window.__DEMO0 = /^#demo\b/.test(location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="amali-build" content="20261215232527">
+<meta name="amali-build" content="20261218133351">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3561,7 +3561,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
     <section class="ds" id="dguide"><h3>الدليل والفيديو التعريفي</h3>
       <div class="gvid"><video id="gd_vid" controls playsinline preload="none" data-poster="docs/amali-tour.jpg" data-src="docs/amali-tour.mp4" aria-label="الفيديو التعريفي بمداولة"></video></div>
       <div class="gbtns"><a class="btn" id="gd_pdf" href="docs/amali-guide.pdf" target="_blank" rel="noopener">📘 عرض الدليل</a><a class="btn" id="gd_roll" href="docs/amali-roll.mp4" target="_blank" rel="noopener">🎬 فيديو رول الجلسة (دقيقة)</a><button type="button" class="btn" id="gd_pdfdl">⬇︎ تنزيل الدليل (PDF)</button><button type="button" class="btn" id="gd_viddl">⬇︎ تنزيل الفيديو</button><button type="button" class="btn" id="gd_tour">جولة سريعة داخل التطبيق</button></div>
-      <div class="demobox" id="demobox"><b>🧪 عرض تجريبي لدائرة أخرى</b><span>يملأ التطبيق مؤقتًا ببيانات وهمية لنوع الدائرة الذي تختاره — لعرضه على الزملاء. لا يمسّ بياناتك، ولا يُحفظ منه شيء، وينتهي بزر «إنهاء العرض».</span><div class="row2"><select class="sel" id="dm_deg"><option value="a">محكمة الاستئناف</option><option value="f">المحكمة الكلية</option></select><select class="sel" id="dm_kind"><option value="lab">عمالي</option><option value="civ">مدني</option><option value="com">تجاري</option><option value="gov">حكومي</option><option value="adm">إداري</option><option value="fam">أسرة</option><option value="cri">جزائي</option></select><select class="sel" id="dm_n"><option value="3">ثلاثة أعضاء</option><option value="4">أربعة أعضاء</option><option value="1">قاضٍ فرد</option></select><button type="button" class="btn primary" id="dm_go">ابدأ العرض</button></div></div>
+      <div class="demobox" id="demobox"><b>🧪 عرض تجريبي</b><button type="button" class="btn mini" id="dm_link" style="margin-inline-start:auto">انسخ رابط العرض للزملاء</button><span>يملأ التطبيق مؤقتًا ببيانات وهمية لنوع الدائرة الذي تختاره — لعرضه على الزملاء. لا يمسّ بياناتك، ولا يُحفظ منه شيء، وينتهي بزر «إنهاء العرض».</span><div class="row2"><select class="sel" id="dm_deg"><option value="a">محكمة الاستئناف</option><option value="f">المحكمة الكلية</option></select><select class="sel" id="dm_kind"><option value="lab">عمالي</option><option value="civ">مدني</option><option value="com">تجاري</option><option value="gov">حكومي</option><option value="adm">إداري</option><option value="fam">أسرة</option><option value="cri">جزائي</option></select><select class="sel" id="dm_n"><option value="3">ثلاثة أعضاء</option><option value="4">أربعة أعضاء</option><option value="1">قاضٍ فرد</option></select><button type="button" class="btn primary" id="dm_go">ابدأ العرض</button></div></div>
       <p class="synote hidden" id="gd_miss">الدليل والفيديو غير متاحين في هذه النسخة؛ يُفتحان من الموقع المستضاف (مجلد docs/).</p>
     </section>
     <section class="ds"><h3>العرض</h3>
@@ -3635,7 +3635,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
       <p class="abt"><b>التطبيق وأداة الذكاء:</b> أداة الذكاء تقرأ وتلخّص بسرعة، والتطبيق لا ينافسها بل يحيط بها بما لا تقدر عليه وحدها: <b>السرية</b> — تُعتَّم الأوراق والمسودات على جهازك قبل أي نسخ، ولا يُنسخ نص بقي فيه اسم؛ <b>السند</b> — كل مبدأ تذكره الأداة يُفحص في قاعدة التطبيق، فإن لم يوجد قيل «لا يوجد سند»؛ <b>الأرقام</b> — مبالغ المسودة وتواريخها تُقارن بالحاسبة وبطاقة القضية؛ <b>الذاكرة</b> — رولك وتوزيعك وأحكامك السابقة في المسألة، وهي ما تنساه المحادثة؛ <b>الأصل</b> — يخرج من نموذج دائرتك بهيئة جلسة النطق وتاريخها الصحيح. والتكييف والترجيح والمنطوق للقاضي وحده، وما تُخرجه الأداة مسودة تُراجع.</p>
       <p><button type="button" class="linkbtn" id="dabtmsg">نسخ رسالة تعريف بالتطبيق (للإرسال مع الرابط)</button></p>
       <p>كل ما يُنتجه التطبيق مسودة عمل داخلية تُراجع على الأوراق. البحث والفحص المحلي لا يرسلان شيئًا خارج المتصفح؛ الميزات الموسومة «✦ ذكاء» تُرسل النص (المعتّم) إلى أداة الذكاء الاصطناعي التي تستعملها — بالنسخ واللصق في أي أداة، أو مباشرة داخل claude.ai. أدوات الذكاء تعتمد على بيانات التطبيق وحدها، وتقول «لا يوجد سند في قاعدة التطبيق» عند غيابه، ولا ترجّح نتيجة قضية.</p>
-      <p class="dver">الإصدار V231 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
+      <p class="dver">الإصدار V232 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
     </section>
   </div>
 </div>
@@ -7551,8 +7551,21 @@ function rlDemoRoll(P) {
   const W = Object.keys(RL_W);
   for (let i = 0; i < 4; i++) R.cards.push({ id: 'demor' + i, code: (980 + i * 11) + '/2026', auto: String(252781200 + i * 17), stage: RL_RES[0], writer: W[i % W.length], resAt: D0, next: D2, hist: [H(D0, 'حجز للحكم', D2)], pids: [], first: Dm, parties: roles.slice(0, 2).map((r, k) => ({ id: 'p' + (k + 1), r })) });
   for (let i = 0; i < 2; i++) R.cards.push({ id: 'demoj' + i, code: (901 + i * 5) + '/2026', auto: String(252779000 + i), stage: 'صدر الحكم', writer: W[i % W.length], vd: RL_VD_ALL[i], resAt: Dm, next: D0, hist: [H(Dm, 'حجز للحكم', D0), H(D0, 'صدر الحكم')], pids: [], first: Dm });
+  if (P.kind === 'lab') rlDemoLab(R, { T, D0, Dm, D1, D2, H, W });
   RL = keep; return R;
 }
+// V232: عرض العمالي أغنى (لرابط العرض للزملاء): أنواع القضايا، والتحضير، ومرتبطتان، ومحجوزة لكل عضو بمراحل الكتابة، وحكم قبل الفصل في الموضوع — كلها وهمية ولا تُحفظ
+function rlDemoLab(R, X) { const { D0, Dm, D1, D2, H, W } = X, CT = [['مستحقات'], ['إقامة'], ['فصل تعسفي', 'مستحقات'], ['مستحقات', 'عمل إضافي'], ['جواز سفر'], ['مستحقات', 'ميعاد'], ['إقامة']];
+  const sess = R.cards.filter(c => c.next === D1 && !RL_RES.includes(c.stage));
+  sess.forEach((c, i) => { c.ct = CT[i % CT.length]; c.rd = { d: D1, s: i % 3 === 2 ? 'no' : i % 4 === 3 ? '' : 'ok', w: i % 3 === 2 ? ['rep'] : [] }; if (!c.rd.s) delete c.rd; });
+  const mk = (i, o) => Object.assign({ id: 'demox' + i, code: (1200 + i * 9) + '/2026', auto: String(252783000 + i * 11), stage: 'للإعلان', next: D1, first: Dm, hist: [H(D0, 'تأجيل للإعلان', D1)], pids: [], parties: [{ id: 'p1', r: 'a' }, { id: 'p2', r: 'e' }], ct: ['مستحقات'], ann: { d: 1, t: 1 } }, o);
+  R.cards.push(mk(0, { code: '1203/2026', grp: 'dg1', ct: ['مستحقات'], rd: { d: D1, s: 'ok', w: [] } }), mk(1, { code: '1207/2026', grp: 'dg1', ct: ['مستحقات'], rd: { d: D1, s: 'ok', w: [] } }));
+  R.cards.push(mk(2, { code: '1188/2026', stage: 'لدى الخبير', writer: 'p', ct: ['مستحقات', 'فصل تعسفي'], pre: [{ d: Dm, v: 'إحالة للخبراء', w: 'p' }], hist: [H(Dm, 'صدر الحكم', D1)], await: 'صدر الحكم: إحالة للخبراء' }));
+  const JS = ['قيد الكتابة', 'المسودة جاهزة', 'لم يبدأ', 'طُبعت'];
+  R.cards.filter(c => RL_RES.includes(c.stage)).forEach((c, i) => { c.ct = CT[(i + 2) % CT.length]; c.js = JS[i % JS.length]; c.ws = i % 2 ? { u: 1, p: 1 } : { u: 1 }; if (i === 0) c.writer = 'p'; });
+  R.cards.push(mk(3, { code: '1215/2026', stage: RL_RES[0], writer: 'p', resAt: D0, next: D2, hist: [H(D0, 'حجز للحكم', D2)], ct: ['إقامة'], js: 'المسودة جاهزة', ws: { u: 1, p: 1, r: 1 } }));
+}
+function rlDemoLink() { return location.origin + location.pathname.replace(/index\.html$/, '') + '#demo'; }
 function rlDemoStart(P) {
   if (window.DEMO) { toast('أنت في العرض التجريبي بالفعل'); return; }
   window.DEMO = true; RL = rlDemoRoll(P); rlVocab(); rlCHAll(); RL_SH = rlSetHash();
@@ -9496,6 +9509,7 @@ function syRender() {
   $('#sy_forget').onclick = async () => { SY.key = null; SY.salt = null; SY.pass = null; await sySet('key'); await sySet('salt'); syRender(); syDot(); toast('نُسي الرمز على هذا الجهاز؛ البيانات باقية'); };
 }
 { const m = document.querySelector('meta[name=amali-build]'), b = m && m.content; if (b && /^\d{14}$/.test(b) && $('#dbuild')) $('#dbuild').textContent = '· بناء ' + +b.slice(6, 8) + '/' + +b.slice(4, 6) + ' — ' + b.slice(8, 10) + ':' + b.slice(10, 12); }
+{ const l = document.getElementById('dm_link'); if (l) l.onclick = async () => { const u = rlDemoLink(), t = 'رابط العرض التجريبي لتطبيق «مداولة» — دائرة استئناف عمالي ببيانات وهمية، لا يُحفظ منها شيء:\n' + u; try { await navigator.clipboard.writeText(t); toast('نُسخ رابط العرض'); } catch (e) { prompt('انسخ الرابط:', u); } }; }   /* V232 */
 { const g = document.getElementById('dm_go'); if (g) g.onclick = () => rlDemoStart({ deg: $('#dm_deg').value, kind: $('#dm_kind').value, n: +$('#dm_n').value, days: [0, 1], exl: false }); }
 $('#sy_file').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length > 1) await syApplyMany(fs); else if (fs[0]) { SY.fname = fs[0].name; await syApply(await fs[0].text()); } else SY.mode = ''; };
 (async () => { SY.key = await syGet('key') || null; SY.salt = await syGet('salt') || null; SY.handle = await syGet('handle') || null; SY.dir = await syGet('dir') || null; if (!SY.key) SY.salt = null; syRender(); syDot(); })();
@@ -15013,6 +15027,7 @@ $('#dcp_go').onclick = () => psOpen(false);
 // V141: «ما الجديد» — يظهر مرة بعد كل تحديث لمن سبق له استعمال التطبيق، ومتى شئت من الإعدادات. لمستخدم جديد لا يظهر (يرى الافتتاحية).
 const WN_V = 173;
 const WN_LOG = [
+  [232, 'الإصدار 232', ['«رابط العرض» للزملاء: ommali-app.github.io/#demo يفتح التطبيق مباشرة على دائرة استئناف عمالي ببيانات وهمية (رول جلسة بأنواع القضايا والتحضير، ومرتبطتان، ومحجوزة بمراحل الكتابة، وحكم قبل الفصل في الموضوع) لا يُحفظ منها شيء؛ وزر «انسخ رابط العرض للزملاء» في الإعدادات ← العرض التجريبي.']],
   [231, 'الإصدار 231', ['مكتبي: القضايا المسندة إليك وليست محجوزة للحكم (وُزّعت عليك قبل الجلسة، أو صدر فيها حكم قبل الفصل في الموضوع وبقيت لكاتبه) صارت في قسم مستقل مطويّ بسبب إسنادها وجلستها، لا بين أحكامك المحجوزة؛ وللرئيس «أزلها من مكتبي».']],
   [230, 'الإصدار 230', ['استيراد الكشف: قضايا «محجوز للحكم» فيه تُعدّ للنطق في هذه الجلسة افتراضيًا (كان الافتراض «حُجزت في هذه الجلسة» فتأخذ تاريخ الكشف تاريخًا للحجز وموعد نطق جديدًا)، والمحجوزة قبلها لا يُعاد حجزها. ويُصحَّح مرة ما أفسده استيراد سابق: تاريخ الحجز من سجل القضية، وموعد النطق تاريخ الكشف.']],
   [229, 'الإصدار 229', ['التوزيع: المحجوزة من جلسات سابقة ولم يُسند لها كاتب صارت في قسم مستقل «محجوزة من جلسات سابقة بلا كاتب» بتاريخ حجزها، لا مع محجوزات الجلسة ولا في «لهذه الجلسة».']],
@@ -15231,7 +15246,7 @@ if ($('#fb_copy')) $('#fb_copy').onclick = function () { copy(fbText(), 'نُس�
 if ($('#fb_reset')) $('#fb_reset').onclick = function () { var b = $('#fb_reset'); if (b.dataset.s) { FB = { sec: {}, dev: '', stars: 0, best: '', imp: '', reco: '', name: '' }; fbSave(); fbBuilt = false; $('#fb_secs').innerHTML = ''; fbClose(); toast('فُرّغ النموذج'); } else { b.dataset.s = '1'; b.textContent = 'تأكيد؟'; setTimeout(function () { b.textContent = 'تفريغ'; delete b.dataset.s; }, 2600); } };
 
 (function () { try { var hh = document.getElementById('homehead'); if (!hh) return; var t = new Date(), k = t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); if (localStorage.getItem('tm_weave') === k) return; if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; localStorage.setItem('tm_weave', k); hh.classList.add('weave'); setTimeout(function () { hh.classList.remove('weave'); }, 3000); } catch (e) {} })(); // V115: نسج السدو مرة في اليوم
-try { if (!localStorage.getItem('tm_onboarded') && !navigator.webdriver) setTimeout(function () { if (!lkIsLocked()) tourShow(false); }, 400); else { setTimeout(psFirst, 900); setTimeout(wnMaybe, 2200); setTimeout(pkNotice, 3200); } } catch (e) {}
+try { if (window.__DEMO0) setTimeout(function () { try { rlDemoStart({ deg: 'a', kind: 'lab', n: 3, days: [3], exl: false, me: 'p' }); history.replaceState(null, '', location.pathname); } catch (e) {} }, 700); /* V232: رابط العرض للزملاء */ else if (!localStorage.getItem('tm_onboarded') && !navigator.webdriver) setTimeout(function () { if (!lkIsLocked()) tourShow(false); }, 400); else { setTimeout(psFirst, 900); setTimeout(wnMaybe, 2200); setTimeout(pkNotice, 3200); } } catch (e) {}
 
 
 (function(){
