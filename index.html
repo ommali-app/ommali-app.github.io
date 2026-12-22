@@ -4,7 +4,7 @@
 <script>window.__DJ0 = location.hash.indexOf('#dj=') === 0 ? location.hash : ''; window.__DEMO0 = /^#demo\b/.test(location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="amali-build" content="20261218133351">
+<meta name="amali-build" content="20261222225104">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3635,7 +3635,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
       <p class="abt"><b>التطبيق وأداة الذكاء:</b> أداة الذكاء تقرأ وتلخّص بسرعة، والتطبيق لا ينافسها بل يحيط بها بما لا تقدر عليه وحدها: <b>السرية</b> — تُعتَّم الأوراق والمسودات على جهازك قبل أي نسخ، ولا يُنسخ نص بقي فيه اسم؛ <b>السند</b> — كل مبدأ تذكره الأداة يُفحص في قاعدة التطبيق، فإن لم يوجد قيل «لا يوجد سند»؛ <b>الأرقام</b> — مبالغ المسودة وتواريخها تُقارن بالحاسبة وبطاقة القضية؛ <b>الذاكرة</b> — رولك وتوزيعك وأحكامك السابقة في المسألة، وهي ما تنساه المحادثة؛ <b>الأصل</b> — يخرج من نموذج دائرتك بهيئة جلسة النطق وتاريخها الصحيح. والتكييف والترجيح والمنطوق للقاضي وحده، وما تُخرجه الأداة مسودة تُراجع.</p>
       <p><button type="button" class="linkbtn" id="dabtmsg">نسخ رسالة تعريف بالتطبيق (للإرسال مع الرابط)</button></p>
       <p>كل ما يُنتجه التطبيق مسودة عمل داخلية تُراجع على الأوراق. البحث والفحص المحلي لا يرسلان شيئًا خارج المتصفح؛ الميزات الموسومة «✦ ذكاء» تُرسل النص (المعتّم) إلى أداة الذكاء الاصطناعي التي تستعملها — بالنسخ واللصق في أي أداة، أو مباشرة داخل claude.ai. أدوات الذكاء تعتمد على بيانات التطبيق وحدها، وتقول «لا يوجد سند في قاعدة التطبيق» عند غيابه، ولا ترجّح نتيجة قضية.</p>
-      <p class="dver">الإصدار V232 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
+      <p class="dver">الإصدار V233 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
     </section>
   </div>
 </div>
@@ -11428,6 +11428,10 @@ function bqNums(t) {   // أزواج رقم/سنة → رموز قضايا «ر�
 function bqCard(code) { const c = rlCardOf(code); return c && !RL_DONE.includes(c.stage) ? c : null; }
 function bqMatchName(g) { for (const k of bqNums(g.name)) { const c = bqCard(k); if (c) return [c, 'اسم المجلد']; } const a = (AR2EN(g.name).match(/\d{9}/) || [])[0]; if (a) { const c = RL.cards.find(x => !RL_DONE.includes(x.stage) && anDig(x.auto) === a); if (c) return [c, 'الرقم الآلي في الاسم']; }
   const n = (AR2EN(g.name).trim().match(/^0*(\d{1,6})$/) || [])[1]; if (n && BQ) { const L = RL.cards.filter(x => !RL_DONE.includes(x.stage) && x.next === BQ.day && String(x.code || '').split('/')[0].replace(/\D/g, '') === n); if (L.length === 1 || (L.length > 1 && L.every(x => rlGrp(L[0]).some(y => y.id === x.id)))) return [L[0], 'رقم المجلد في الجلسة']; }   // V170
+  /* V233: مجلد باسم أكثر من رقم (المضمومة: «1052-1071»، «1052 و1071»، «1052+1071») ← القضية الأقدم */
+  const s2 = AR2EN(g.name).trim(); if (BQ && /^[\d\s\-+_،,و&.]+$/.test(s2)) { const ns = [...new Set((s2.match(/\d{1,6}/g) || []).map(x => String(+x)))];
+    if (ns.length > 1) { const F = ns.map(k => { const L = RL.cards.filter(x => !RL_DONE.includes(x.stage) && x.next === BQ.day && String(x.code || '').split('/')[0].replace(/\D/g, '') === k); return L.length === 1 ? L[0] : null; }).filter(Boolean).sort(rlCodeCmp);
+      if (F.length) { const lk = F.length > 1 && F.every(x => rlGrp(F[0]).some(y => y.id === x.id)); return [F[0], F.length === 1 ? 'أحد رقمي المجلد في الجلسة' : lk ? 'رقما المجلد — مرتبطتان، باسم الأقدم' : 'رقما المجلد — باسم الأقدم (غير مرتبطتين في الرول)']; } } }
   return null; }
 function bqMatchText(t) {   // من نص الأوراق: «الاستئناف رقم» ← الرقم الآلي ← رقم أول درجة
   const s = AR2EN(t || ''), hit = new Map(), add = (c, how) => { if (c && !hit.has(c.id)) hit.set(c.id, [c, how]); };
@@ -15027,6 +15031,7 @@ $('#dcp_go').onclick = () => psOpen(false);
 // V141: «ما الجديد» — يظهر مرة بعد كل تحديث لمن سبق له استعمال التطبيق، ومتى شئت من الإعدادات. لمستخدم جديد لا يظهر (يرى الافتتاحية).
 const WN_V = 173;
 const WN_LOG = [
+  [233, 'الإصدار 233', ['«أوراق الجلسة»: مجلد الاستئنافات المضمومة باسم رقمين («1052-1071» أو «1052 و1071») يُربط تلقائيًا بالقضية الأقدم بدل «اختر القضية».']],
   [232, 'الإصدار 232', ['«رابط العرض» للزملاء: ommali-app.github.io/#demo يفتح التطبيق مباشرة على دائرة استئناف عمالي ببيانات وهمية (رول جلسة بأنواع القضايا والتحضير، ومرتبطتان، ومحجوزة بمراحل الكتابة، وحكم قبل الفصل في الموضوع) لا يُحفظ منها شيء؛ وزر «انسخ رابط العرض للزملاء» في الإعدادات ← العرض التجريبي.']],
   [231, 'الإصدار 231', ['مكتبي: القضايا المسندة إليك وليست محجوزة للحكم (وُزّعت عليك قبل الجلسة، أو صدر فيها حكم قبل الفصل في الموضوع وبقيت لكاتبه) صارت في قسم مستقل مطويّ بسبب إسنادها وجلستها، لا بين أحكامك المحجوزة؛ وللرئيس «أزلها من مكتبي».']],
   [230, 'الإصدار 230', ['استيراد الكشف: قضايا «محجوز للحكم» فيه تُعدّ للنطق في هذه الجلسة افتراضيًا (كان الافتراض «حُجزت في هذه الجلسة» فتأخذ تاريخ الكشف تاريخًا للحجز وموعد نطق جديدًا)، والمحجوزة قبلها لا يُعاد حجزها. ويُصحَّح مرة ما أفسده استيراد سابق: تاريخ الحجز من سجل القضية، وموعد النطق تاريخ الكشف.']],
