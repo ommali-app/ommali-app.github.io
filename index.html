@@ -4,7 +4,7 @@
 <script>window.__DJ0 = location.hash.indexOf('#dj=') === 0 ? location.hash : ''; window.__DEMO0 = /^#demo\b/.test(location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="amali-build" content="20261222225104">
+<meta name="amali-build" content="20261223110147">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3635,7 +3635,7 @@ html.jefsm,html.jefsm body{overflow:hidden}
       <p class="abt"><b>التطبيق وأداة الذكاء:</b> أداة الذكاء تقرأ وتلخّص بسرعة، والتطبيق لا ينافسها بل يحيط بها بما لا تقدر عليه وحدها: <b>السرية</b> — تُعتَّم الأوراق والمسودات على جهازك قبل أي نسخ، ولا يُنسخ نص بقي فيه اسم؛ <b>السند</b> — كل مبدأ تذكره الأداة يُفحص في قاعدة التطبيق، فإن لم يوجد قيل «لا يوجد سند»؛ <b>الأرقام</b> — مبالغ المسودة وتواريخها تُقارن بالحاسبة وبطاقة القضية؛ <b>الذاكرة</b> — رولك وتوزيعك وأحكامك السابقة في المسألة، وهي ما تنساه المحادثة؛ <b>الأصل</b> — يخرج من نموذج دائرتك بهيئة جلسة النطق وتاريخها الصحيح. والتكييف والترجيح والمنطوق للقاضي وحده، وما تُخرجه الأداة مسودة تُراجع.</p>
       <p><button type="button" class="linkbtn" id="dabtmsg">نسخ رسالة تعريف بالتطبيق (للإرسال مع الرابط)</button></p>
       <p>كل ما يُنتجه التطبيق مسودة عمل داخلية تُراجع على الأوراق. البحث والفحص المحلي لا يرسلان شيئًا خارج المتصفح؛ الميزات الموسومة «✦ ذكاء» تُرسل النص (المعتّم) إلى أداة الذكاء الاصطناعي التي تستعملها — بالنسخ واللصق في أي أداة، أو مباشرة داخل claude.ai. أدوات الذكاء تعتمد على بيانات التطبيق وحدها، وتقول «لا يوجد سند في قاعدة التطبيق» عند غيابه، ولا ترجّح نتيجة قضية.</p>
-      <p class="dver">الإصدار V233 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
+      <p class="dver">الإصدار V234 <span id="dbuild"></span> · <button type="button" class="linkbtn" id="dwn">ما الجديد</button></p>
     </section>
   </div>
 </div>
@@ -10424,16 +10424,22 @@ async function rlDistOpen() {
   if (!ds.length) { toast('لا قضايا محجوزة مسجّلة بجلسة حجز'); return; }
   box.classList.remove('hidden');
   box.innerHTML = '<div class="dhd"><h3>إرسال التوزيع</h3>' + (rlBalKeys().length > 1 && rlPnCan() ? '<button type="button" class="btn" id="rl_dedit">✎ عدّل التوزيع</button>' : '') + '</div><div class="rw"><span>جلسة الحجز</span><select class="sel" id="rl_dsel">' + ds.map(d => '<option value="' + d + '">' + rlDay(d) + ' ' + rlFmt(d) + '</option>').join('') + '</select></div><p class="k warn hidden" id="rl_dwarn">تنبيه: جلسة النطق مطابقة لجلسة الحجز في بعض القضايا — راجع «موعد النطق» في بطاقاتها.</p><div class="dprev"><img id="rl_dimg" alt="صورة التوزيع"></div><textarea id="rl_dtxt" rows="7"></textarea><div class="row"><button type="button" class="btn primary" id="rl_dshare">مشاركة (صورة + نص)</button><button type="button" class="btn" id="rl_dwa">واتساب — النص</button><button type="button" class="btn" id="rl_dcopy">نسخ النص</button><button type="button" class="btn" id="rl_dpng">تنزيل الصورة</button><button type="button" class="btn" id="rl_dx">إغلاق</button></div><p class="k">«مشاركة» تفتح نافذة الجهاز فتختار الواتساب ثم القروب. على الحاسوب: نزّل الصورة وافتح «واتساب — النص».</p>';
-  let cv = null;
-  const draw = async () => { const D = rlDistData($('#rl_dsel').value); $('#rl_dtxt').value = rlDistText(D); cv = await rlDistCanvas(D); $('#rl_dimg').src = cv.toDataURL('image/png'); const wn = $('#rl_dwarn'); if (wn) wn.classList.toggle('hidden', !D.judg.includes(D.resAt)); };
+  let cv = null, dfile = null;   /* V234: الصورة ملفًا جاهزًا قبل النقر — Safari يفتح المشاركة في النقرة نفسها وحدها */
+  const fname = () => 'توزيع جلسة ' + $('#rl_dsel').value + '.png';
+  const draw = async () => { const D = rlDistData($('#rl_dsel').value); $('#rl_dtxt').value = rlDistText(D); cv = await rlDistCanvas(D); $('#rl_dimg').src = cv.toDataURL('image/png'); dfile = null; { const c0 = cv, nm = fname(); c0.toBlob(b => { if (c0 === cv && b) dfile = new File([b], nm, { type: 'image/png' }); }, 'image/png'); } const wn = $('#rl_dwarn'); if (wn) wn.classList.toggle('hidden', !D.judg.includes(D.resAt)); };
   $('#rl_dsel').onchange = draw; await draw();
   { const ed = $('#rl_dedit'); if (ed) ed.onclick = () => { const d = $('#rl_dsel').value; box.classList.add('hidden'); rlBalOpen(d); }; }   /* V228: من «إرسال التوزيع» إلى شاشة التوزيع لجلسة الحجز المختارة */
-  const fname = () => 'توزيع جلسة ' + $('#rl_dsel').value + '.png';
   const blobP = () => new Promise(r => cv.toBlob(r, 'image/png'));
   const dl = async () => { const b = await blobP(); if (DLX) { try { await DLX.save({ filename: fname(), data: b }); } catch (e) {} return; } const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
-  $('#rl_dshare').onclick = async () => { const b = await blobP(); const f = new File([b], fname(), { type: 'image/png' }); const text = $('#rl_dtxt').value;
-    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    await dl(); window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); toast('نُزّلت الصورة — أرفقها في الواتساب'); };
+  $('#rl_dshare').onclick = () => { const text = $('#rl_dtxt').value;   /* V234: المشاركة في النقرة نفسها بلا انتظار (كانت تنتظر تجهيز الصورة فيتجاهلها Safari على الآيباد) */
+    const fb = () => { dl(); toast('تعذّرت المشاركة — نُزّلت الصورة؛ أرفقها في الواتساب، والنص من «واتساب — النص»'); };
+    if (!dfile) { toast('لحظة — الصورة تُجهَّز، ثم اضغط مرة أخرى'); return; }
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [dfile] })) {
+      let p; try { p = navigator.share({ files: [dfile], text }); } catch (e) { fb(); return; }
+      p.catch(e => { if (e && e.name === 'AbortError') return; fb(); });
+      try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+      return; }
+    dl(); window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); toast('نُزّلت الصورة — أرفقها في الواتساب'); };
   $('#rl_dwa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent($('#rl_dtxt').value), '_blank');
   $('#rl_dcopy').onclick = () => copy($('#rl_dtxt').value, 'نُسخ نص التوزيع');
   $('#rl_dpng').onclick = dl;
@@ -15031,6 +15037,7 @@ $('#dcp_go').onclick = () => psOpen(false);
 // V141: «ما الجديد» — يظهر مرة بعد كل تحديث لمن سبق له استعمال التطبيق، ومتى شئت من الإعدادات. لمستخدم جديد لا يظهر (يرى الافتتاحية).
 const WN_V = 173;
 const WN_LOG = [
+  [234, 'الإصدار 234', ['«إرسال التوزيع»: زر «مشاركة (صورة + نص)» يفتح نافذة المشاركة على الآيباد والآيفون (كانت لا تفتح)، ويُنسخ النص أيضًا لتلصقه إن لم يصل مع الصورة.']],
   [233, 'الإصدار 233', ['«أوراق الجلسة»: مجلد الاستئنافات المضمومة باسم رقمين («1052-1071» أو «1052 و1071») يُربط تلقائيًا بالقضية الأقدم بدل «اختر القضية».']],
   [232, 'الإصدار 232', ['«رابط العرض» للزملاء: ommali-app.github.io/#demo يفتح التطبيق مباشرة على دائرة استئناف عمالي ببيانات وهمية (رول جلسة بأنواع القضايا والتحضير، ومرتبطتان، ومحجوزة بمراحل الكتابة، وحكم قبل الفصل في الموضوع) لا يُحفظ منها شيء؛ وزر «انسخ رابط العرض للزملاء» في الإعدادات ← العرض التجريبي.']],
   [231, 'الإصدار 231', ['مكتبي: القضايا المسندة إليك وليست محجوزة للحكم (وُزّعت عليك قبل الجلسة، أو صدر فيها حكم قبل الفصل في الموضوع وبقيت لكاتبه) صارت في قسم مستقل مطويّ بسبب إسنادها وجلستها، لا بين أحكامك المحجوزة؛ وللرئيس «أزلها من مكتبي».']],
